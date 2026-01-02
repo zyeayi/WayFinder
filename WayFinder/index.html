@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Way Finder Baguio</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo-group">
+            <img src="images/waylogo3-removebg-preview.png" alt="Icon" class="icon-img">
+            <img src="images/Way_finder4-removebg-preview.png" alt="Text" class="text-img">
+        </div>
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Explore</a></li>
+            <li><a href="#" id="feedbackBtn">Feedback</a></li>
+            <li> <a href=#>Contact Us</a></li>
+        </ul>
+    </nav>
+
+    <div id="hero-section">
+        <div class="hero-content-left">
+            <div class="hero-title">
+                Visit<br>
+                Baguio
+            </div>
+            <a class="explore-btn">
+                Explore <span>&rarr;</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="carousel-wrapper">
+        <div class="carousel-3d">
+            <div class="item active" data-bg="images/baguiobg2 (1).jpg">
+                <img src="images/minesviewpark1.jpg" alt="Mines View">
+                <div class="content">
+                    <h2>Mines View Park</h2>
+                    <p>The classic overlook</p>
+                </div>
+            </div>
+
+            <div class="item" data-bg="images/burnhampark2 (1).png">
+                <img src="images/burnhampark2 (1).png" alt="Burnham Park">
+                <div class="content">
+                    <h2>Burnham Park</h2>
+                    <p>Heart of the city</p>
+                </div>
+            </div>
+
+            <div class="item" data-bg="images/Camp1.png">
+                <img src="images/Camp1.png" alt="Camp John Hay">
+                <div class="content">
+                    <h2>Camp John Hay</h2>
+                    <p>Pine tree paradise</p>
+                </div>
+            </div>
+
+            <div class="item" data-bg="images/Wright1.png">
+                <img src="images/Wright1.png" alt="Botanical Garden">
+                <div class="content">
+                    <h2>Wright Park</h2>
+                    <p>Connect with nature</p>
+                </div>
+            </div>
+
+            <div class="item" data-bg="images/bencabmuseum.jpg">
+                <img src="images/bencabmuseum.jpg" alt="BenCab Museum">
+                <div class="content">
+                    <h2>BenCab Museum</h2>
+                    <p>Art and nature combined</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-buttons">
+            <button id="prevBtn" class="nav-btn">❮</button>
+            <button id="nextBtn" class="nav-btn">❯</button>
+        </div>
+    </div>
+
+    <div class="facts-container">
+        <div class="fact-card">
+            <h3>Master-planned by an Architect</h3>
+            <p>
+                The entire city layout was designed in 1905 by Daniel Burnham, the same planner behind Chicago and Manila making Baguio one of the first planned cities in the Philippines.
+            </p>
+        </div>
+        <div class="fact-card">
+            <h3>Sits on an Ancient Volcano</h3>
+            <p>
+                Baguio is built on the eroded caldera of an extinct volcano, which is why it has rich soil, rolling terrain, and naturally cool temperature.
+            </p>
+        </div>
+        <div class="fact-card">
+            <h3>Highest Literacy Rates</h3>
+            <p>
+                Because Baguio is a major education hub in the north, its literacy rate is above 98%, supported by universities that attract students from all over the Cordilleras and Luzon.
+            </p>
+        </div>
+    </div>
+
+    <div class="bg-container" id="bg-container"></div>
+
+
+    <div id="page-two">
+    <div class="discover-header">
+        <div class="thin-line"></div>
+        <h2>Discover Top Visited Places</h2>
+        <div class="thin-line"></div>
+
+
+        <div class="back-arrow" id="backToHome">
+        <span>&larr;</span> Back
+    </div>
+    
+    <div class="categories-grid">
+        
+    </div>
+
+
+
+
+    </div>
+
+    <div class="categories-grid">
+        <div class="category-circle" id="topPlacesBtn">
+            <h3>Top Places to Visit</h3>
+            <p class="cat-details">Explore famous <br> tourist spots</p>
+            <p class="cat-sub">with closest landmark</p>
+        </div>
+
+        <div class="category-circle" id= "topRestaurantsBtn">
+            <h3>Top Restaurants</h3>
+            <p class="cat-details">Authentic local <br> cuisine & dishes</p>
+            <p class="cat-sub">Dining Experience</p>
+        </div>
+
+        <div class="category-circle" id = "topCafesBtn">
+            <h3>Top Cafes</h3>
+            <p class="cat-details">Premium brews & <br> fresh pastries</p>
+            <p class="cat-sub">Cozy Ambiance</p>
+        </div>
+    </div>
+</div>
+
+
+<div id="places-interface" class="places-section slide-hidden">
+    <div class="places-header">
+        <h2>Top Places to Visit</h2>
+        <div class="back-btn" id="placesBackBtn">
+            <span>&larr;</span> BACK
+        </div>
+    </div>
+
+    <div id="places-content" class="content-wrapper default-grid">
+        </div>
+</div>
+
+
+    <div id="restaurants-interface" class="places-section slide-hidden">
+    <div class="places-header">
+        <h2>Top Restaurants</h2>
+        <div class="back-btn" id="restaurantsBackBtn">
+            <span>&larr;</span> BACK
+        </div>
+    </div>
+
+    <div id="restaurants-content" class="content-wrapper default-grid">
+        </div>
+</div>
+
+<div id="cafes-interface" class="places-section slide-hidden">
+    <div class="places-header">
+        <h2>Top Cafes</h2>
+        <div class="back-btn" id="cafesBackBtn">
+            <span>&larr;</span> BACK
+        </div>
+    </div>
+    <div id="cafes-content" class="content-wrapper default-grid">
+        </div>
+</div>
+
+
+
+<div id="page-three">
+    
+    <div class="nav-arrow left-arrow">
+        <span>&#10094;</span>
+    </div>
+
+    <div class="delicacies-content">
+        <div class="delicacies-header">
+            <h1>Famous Local Delicacies</h1>
+            <p>Discover the sweet taste of Baguio.</p>
+            <hr>
+        </div>
+
+        <div class="delicacies-grid">
+            <div class="delicacy-card">
+                <img src="images/taho.jpg" alt="Strawberry Taho">
+                <div class="card-info">
+                    <h2>Strawberry Taho</h2>
+                    <div class="rating">
+                        <i class="fas fa-star"></i> ⭐4.9/5
+                    </div>
+                    <p>A Baguio exclusive twist on the classic Filipino snack. Warm silken tofu topped with fresh, chunky strawberry syrup and sago pearls.</p>
+                    <button>MUST TRY</button>
+                </div>
+            </div>
+
+            <div class="delicacy-card">
+                <img src="images/ubejam.jpg" alt="Ube Jam">
+                <div class="card-info">
+                    <h2>Ube Jam</h2>
+                    <div class="rating">
+                        <i class="fas fa-star"></i> ⭐4.8/5
+                    </div>
+                    <p>Rich, creamy, and velvety purple yam jam. Made famous by the Good Shepherd Convent, it is the ultimate Baguio pasalubong.</p>
+                    <button>BEST SELLER</button>
+                </div>
+            </div>
+
+            <div class="delicacy-card">
+                <img src="images/peanut.jpg" alt="Peanut Brittle">
+                <div class="card-info">
+                    <h2>Peanut Brittle</h2>
+                    <div class="rating">
+                        <i class="fas fa-star"></i> ⭐4.7/5
+                    </div>
+                    <p>Crunchy, buttery, and loaded with roasted peanuts. These caramelized shards of sweetness are perfect for snacking on the go.</p>
+                    <button>CUSTOMER FAVE</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="nav-arrow right-arrow">
+        <span>&#10095;</span>
+    </div>
+</div>
+
+
+<div id="page-four">
+    <div class="overlay-gradient-top"></div>
+    <div class="overlay-gradient-bottom"></div>
+
+    <div class="culture-content">
+        
+        <div class="culture-header">
+            <h1>Know About Their Culture</h1>
+            <p>Heritage of the Highlands</p>
+            <hr>
+        </div>
+
+        <div class="culture-grid">
+            
+            <div class="culture-card">
+                <div class="card-img">
+                    <img src="images/culture_weaving.jpg" alt="Weaving">
+                </div>
+                <div class="card-info">
+                    <h3>Inabel Weaving</h3>
+                    <p>The traditional handwoven fabric of the Cordilleras, known for its durability and intricate geometric patterns representing nature and spirits.</p>
+                </div>
+            </div>
+
+            <div class="culture-card">
+                <div class="card-img">
+                    <img src="images/culture_dance.jpg" alt="Dance">
+                </div>
+                <div class="card-info">
+                    <h3>The Cañao</h3>
+                    <p>A sacred festival involving animal sacrifice, feasting, and dancing (Tayaw) to ask for blessings, healing, or to give thanks to the ancestors.</p>
+                </div>
+            </div>
+
+            <div class="culture-card">
+                <div class="card-img">
+                    <img src="images/culture_arts.jpg" alt="Arts">
+                </div>
+                <div class="card-info">
+                    <h3>Wood Carving</h3>
+                    <p>A master craft of the Ifugao and local artisans, transforming indigenous wood into statues of rice gods (Bulul) and intricate home decor.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div id="page-five">
+    <div class="overlay-gradient-top"></div>
+    <div class="overlay-gradient-bottom"></div>
+
+    <div class="tips-content">
+        <div class="tips-header">
+            <h1>Travel Tips</h1>
+            <p>Make the most of your highland adventure</p>
+            <hr>
+        </div>
+
+        <div class="tips-grid">
+
+    <div class="tip-card">
+        <div class="icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="1" y="6" width="18" height="12" rx="2" ry="2"></rect>
+                <line x1="23" y1="13" x2="23" y2="11"></line>
+                <polygon points="6 10 11 10 11 14 6 14" fill="currentColor" stroke="none"/>
+            </svg>
+        </div>
+        <h3>Keep Phone Warm</h3>
+        <p>The cold temperature in Baguio drains batteries quickly, so keep your phone in your pocket or bag to avoid sudden shutdowns.</p>
+    </div>
+
+    <div class="tip-card">
+        <div class="icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 10a6 6 0 0 0-6-6C4 4 2 6 2 8a6 6 0 0 0 6 6c1.5 0 2.8-.5 4-1.5"></path>
+                <path d="M12 10a6 6 0 0 1 6-6c2 0 4 2 4 4a6 6 0 0 1-6 6c-1.5 0-2.8-.5-4-1.5"></path>
+                <path d="M12 22V10"></path>
+            </svg>
+        </div>
+        <h3>Check La Trinidad First</h3>
+        <p>Strawberries are fresher and sometimes cheaper at the farms compared to the city market. Better to buy there if taking them home.</p>
+    </div>
+
+    <div class="tip-card">
+        <div class="icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+        </div>
+        <h3>Try Stargazing</h3>
+        <p>Try Ambuklao Road. With fewer lights and higher elevation, this area gives a clear night sky, especially during cold, cloudless evenings.</p>
+    </div>
+
+    <div class="tip-card">
+        <div class="icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 4v6l-3 4-2.5-1.5"></path>
+                <circle cx="13" cy="2" r="2"></circle>
+                <path d="M13 10l3 4.5"></path>
+                <path d="M10 18l3 4"></path>
+                <path d="M16 18l-1 4"></path>
+                <path d="M8 10l-1 5"></path>
+            </svg>
+        </div>
+        <h3>Prepare long walks</h3>
+        <p>Prepare for long walks since many spots involve uphill and downhill paths also avoid relying only on Google Maps, as the city has secret shortcuts and small paths that aren’t shown on digital maps</p>
+    </div>
+
+    <div class="tip-card">
+        <div class="icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 7v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-6l-2-2H5a2 2 0 0 0-2 2z"></path>
+                <path d="M9 22v-4h6v4"></path>
+            </svg>
+        </div>
+        <h3>Book Stay Early</h3>
+        <p>Hotels and transient houses get fully booked fast, especially on weekends. Reserving ahead guarantees better choices and prices.</p>
+    </div>
+
+    <div class="tip-card">
+        <div class="icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.38 3.4a2 2 0 0 0-2-1H5.62a2 2 0 0 0-2 1L2 5.5V8a2 2 0 0 0 2 2h.6l1.2 9.6A2 2 0 0 0 7.8 21h8.4a2 2 0 0 0 1.98-1.4L19.4 10h.6a2 2 0 0 0 2-2V5.5l-1.62-2.1z"></path>
+            </svg>
+        </div>
+        <h3>Bring a Jacket</h3>
+        <p>Baguio stays cool throughout the day, especially at night. Having a jacket keeps you comfortable while walking around.</p>
+    </div>
+
+    <div class="tip-card">
+        <div class="icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="1" y="3" width="15" height="13"></rect>
+                <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                <circle cx="18.5" cy="18.5" r="2.5"></circle>
+            </svg>
+        </div>
+        <h3>Expect Heavy Traffic</h3>
+        <p>Tourist spots and main roads get crowded during peak season. Plan your schedule with extra travel time to avoid rushing.</p>
+    </div>
+
+    <div class="tip-card">
+        <div class="icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+            </svg>
+        </div>
+        <h3>Stay Hydrated</h3>
+        <p>Walking around Baguio’s parks and hills can be tiring, so always bring water to stay refreshed and energized.</p>
+    </div>
+
+</div>
+
+
+    </div>
+</div>
+
+
+
+<div id="page-six">
+    <div class="reviews-container">
+        <div class="reviews-header">
+            <h2>Travelers' Feedback</h2>
+            <div class="thin-line"></div>
+            <p>Hear from those who wandered before you.</p>
+        </div>
+
+        <div class="rev-carousel-wrapper">
+            <div class="rev-carousel-3d">
+                <div class="rev-item active">
+                    <div class="rev-card-inner">
+                        <div class="rev-profile">
+                            <img src="images/profile1.jpg" alt="Mika">
+                        </div>
+                        <h3>@BAGUIO!!!!</h3>
+                        <div class="stars">★★★★★</div>
+                        <p>“Baguio was colder than I expected, especially early in the morning! I loved walking around Burnham and Session Road. The people were so friendly, and every café I went to felt cozy and relaxing.”</p>
+                    </div>
+                </div>
+
+                <div class="rev-item next">
+                    <div class="rev-card-inner">
+                        <div class="rev-profile">
+                            <img src="images/profile2.jpg" alt="Jay">
+                        </div>
+                        <h3>@LFOrganicEncounter</h3>
+                        <div class="stars">★★★★★</div>
+                        <p>“First time in Baguio and I was surprised by how easy it is to explore on foot. There were so many hidden shops and shortcuts that locals showed me. Definitely one of my favorite solo trips.”</p>
+                    </div>
+                </div>
+
+                <div class="rev-item">
+                    <div class="rev-card-inner">
+                        <div class="rev-profile">
+                            <img src="images/profile3.jpg" alt="Liz">
+                        </div>
+                        <h3>@viceganduh</h3>
+                        <div class="stars">★★★★★</div>
+                        <p>“The food scene in Baguio is amazing! I tried so many places on different floors of Session Road buildings, and they were all affordable and delicious. The cold weather made the hot meals even better.”</p>
+                    </div>
+                </div>
+
+                <div class="rev-item">
+                    <div class="rev-card-inner">
+                        <div class="rev-profile">
+                            <img src="images/profile4.jpg" alt="Couple">
+                        </div>
+                        <h3>@travelakogamitperamo</h3>
+                        <div class="stars">★★★★★</div>
+                        <p>“We enjoyed the peaceful vibe at Camp John Hay and the pine trees everywhere. Renting bikes and just strolling was the highlight of our trip. Baguio is perfect for couples who want a chill getaway.”</p>
+                    </div>
+                </div>
+
+                <div class="rev-item prev">
+                    <div class="rev-card-inner">
+                        <div class="rev-profile">
+                            <img src="images/profile5.jpg" alt="Urban">
+                        </div>
+                        <h3>@thebackburner</h3>
+                        <div class="stars">★★★★☆</div>
+                        <p>“Traffic can get busy, but walking around was worth it. The forest trails were relaxing and not too hard for beginners. I also loved how taxis always gave exact change—very different from other cities!”</p>
+                    </div>
+                </div>
+            </div>
+
+            <button id="revPrevBtn" class="rev-nav-btn left">&#10094;</button>
+            <button id="revNextBtn" class="rev-nav-btn right">&#10095;</button>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <img src="images/waylogo3-removebg-preview.png" alt="Way Finder Logo">
+                <h3>Way Finder<br>Baguio</h3>
+            </div>
+
+            <div class="footer-links">
+                <h4>Explore</h4>
+                <ul>
+                    <li><a href="#" onclick="goToHome()">Home</a></li>
+                    <li><a href="#" onclick="goToPageThree()">Local Delicacies</a></li>
+                    <li><a href="#" onclick="goToPageFour()">Culture</a></li>
+                    <li><a href="#" onclick="goToPageFive()">Travel Tips</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-contact">
+                <h4>Contact Us</h4>
+                <p>Email: hello@wayfinderbaguio.com</p>
+                <p>Phone: +63 912 345 6789</p>
+                <p>Location: Baguio City, Philippines</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 Way Finder Baguio. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+
+</div>
+
+
+
+    <script src="script.js"></script>
+
+
+
+
+
+</body>
+</html>
+

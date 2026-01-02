@@ -1,0 +1,1814 @@
+/* --- UNIVERSAL RESET --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    font-family: 'Montserrat', sans-serif;
+    overflow: hidden;
+}
+
+/* --- DYNAMIC BACKGROUND --- */
+.bg-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: -1; 
+    background-size: cover;
+    background-position: center;
+    transition: background-image 0.5s ease-in-out;
+    filter: brightness(0.9); 
+    
+    /* Default Background */
+    background-image: url('images/baguiobg2 (1).jpg');
+}
+
+
+.bg-container::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; 
+    
+    
+    background: linear-gradient(to bottom, rgba(0,0,0,0) 60%, #000 100%);
+    
+    z-index: 0.5; 
+}
+
+
+
+/* --- NAVBAR --- */
+.navbar {
+    width: 100%;
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 100;
+
+    /* This is the thin line  */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+
+
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 50px;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #fff;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+.logo-group {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.icon-img { height: 50px; width: auto; }
+.text-img { height: 16px; width: auto; }
+
+/* --- HERO SECTION --- */
+#hero-section {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-left: 8%;
+    align-items: flex-start;
+    z-index: 10;
+    pointer-events: none; 
+}
+
+.hero-content-left {
+    pointer-events: auto;
+}
+
+.hero-title {
+    color: #fff;
+    font-size: 90px;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 30px;
+}
+
+
+
+.explore-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    text-decoration: none;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border: 2px solid #fff;
+    border-radius: 50px;
+    padding: 15px 40px;
+    transition: all 0.4s ease;
+    width: fit-content;
+}
+.explore-btn:hover {
+    background-color: #fff;
+    color: #1a1a1a;
+    padding: 15px 50px;
+}
+.explore-btn .arrow {
+    transition: transform 0.3s ease;
+}
+.explore-btn:hover .arrow {
+    transform: translateX(5px);
+}
+
+
+/* --- CAROUSEL (RIGHT) --- */
+.carousel-wrapper {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 55%; 
+    height: 90%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+    
+}
+
+.carousel-3d {
+    position: relative;
+    width: 100%;
+    height: 600px;
+    perspective: 1000px;
+    transform-style: preserve-3d;
+}
+
+/* Active/Prev/Next States */
+.item.active {
+    opacity: 1;
+    z-index: 10;
+    transition: 0.5s;
+    transform: translate(-50%, -50%) scale(1);
+}
+.item.active .content { opacity: 1; }
+
+.item.next {
+    opacity: 0.7;
+    z-index: 5;
+    transform: translate(calc(-50% + 350px), -50%) scale(0.8) rotateY(-25deg);
+    filter: brightness(0.7);
+}
+
+.item.prev {
+    opacity: 0.7;
+    z-index: 5;
+    transform: translate(calc(-50% - 350px), -50%) scale(0.8) rotateY(25deg);
+    filter: brightness(0.7);
+}
+
+
+/* Individual Cards */
+.item {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 300px;
+    height: 450px;
+    background: #000;
+    transform: translate(-50%, -50%);
+    border-radius: 20px;
+    background-size: cover;
+    background-position: center;
+    transition: all 0.5s ease;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    opacity: 0;
+    z-index: 1;
+}
+
+.item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+.content {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    color: white;
+    opacity: 0;
+    transition: opacity 0.5s;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.8);
+}
+
+/* Active State */
+.item.active {
+    opacity: 1;
+    z-index: 10;
+    transform: translate(-50%, -50%) scale(1);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+}
+.item.active .content { opacity: 1; }
+
+/* Next/Prev States */
+.item.next {
+    opacity: 0.8;
+    z-index: 5;
+    transform: translate(calc(-50% + 280px), -50%) scale(0.85) rotateY(-15deg);
+    filter: brightness(0.6);
+}
+
+.item.prev {
+    opacity: 0.8;
+    z-index: 5;
+    transform: translate(calc(-50% - 280px), -50%) scale(0.85) rotateY(15deg);
+    filter: brightness(0.6);
+}
+
+/* --- NAV BUTTONS (FIXED) --- */
+
+/* --- NAVBAR (Updated) --- */
+.navbar {
+    width: 100%;
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+   
+    border-bottom: 2px solid rgba(255, 255, 255, 0.8);
+    
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 100;
+}
+
+/* Ensure the rest of your navbar styles are kept */
+.navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 80px;
+}
+.navbar a {
+    text-decoration: none;
+    color: #fff;
+    font-weight: 800;
+    text-transform: uppercase;
+    transition: color 0.3s;
+}
+.navbar a:hover { color: #ddd; }
+.logo-group {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.icon-img { height: 60px; width: auto; }
+.text-img { height: 18px; width: auto; }
+
+
+/* =========================================
+PAGE 1: CAROUSEL BUTTONS (ALIGNED TO CAROUSEL)
+========================================= */
+
+.nav-buttons {
+    position: absolute;
+    top: 50%;
+    
+    
+    right: 50%;
+    
+    transform: translate(50%, -50%);
+    
+    
+    width: 650px;
+    display: flex;
+    justify-content: space-between;
+    
+    pointer-events: none;
+    z-index: 50;
+}
+
+/* Button Styling*/
+.nav-btn {
+    pointer-events: auto;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.4);
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-btn:hover {
+    background: white;
+    color: black;
+    transform: scale(1.1);
+}
+
+
+
+
+/* --- FACTS CONTAINER (BOTTOM) --- */
+.facts-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    z-index: 10;
+}
+
+.fact-card {
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(1px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 15px 20px;
+    border-radius: 12px;
+    flex: 1;
+    color: white;
+    transition: transform 0.3s ease;
+}
+.fact-card:hover { transform: translateY(-5px); background: rgba(0, 0, 0, 0.7); }
+.fact-card h3 { font-size: 1rem; margin-bottom: 5px; color: #f1f1f1; }
+.fact-card p { font-size: 0.85rem; line-height: 1.4; color: #ddd; }
+
+
+
+/* --- PAGE 2 STYLING --- */
+#page-two {
+    position: absolute;
+    top: 100vh;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: 200;
+    
+
+    background-color: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(5px);
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: top 0.5s ease-in-out; 
+}
+
+
+body.view-page-two #page-two {
+    top: 0;
+}
+
+/* --- HEADER WITH THIN LINES --- */
+.discover-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80%;
+    margin-bottom: 60px;
+}
+
+.discover-header h2 {
+    color: #fff;
+    font-size: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin: 0 30px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.thin-line {
+    flex: 1; 
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.6);
+}
+
+/* --- CIRCLE CATEGORIES --- */
+.categories-grid {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.category-circle {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.05); 
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    color: #fff;
+    transition: all 0.3s ease;
+}
+
+/* Hover Effect */
+.category-circle:hover {
+    cursor: pointer;
+    border-color: #fff;
+    background: rgba(255, 255, 255, 0.15);
+    transform: scale(1.05);
+}
+
+.category-circle h3 {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.cat-details {
+    font-size: 0.9rem;
+    color: #ccc;
+    font-weight: 400;
+}
+
+.cat-sub {
+    font-size: 0.8rem;
+    color: #aaa;
+    margin-top: 5px;
+    font-style: italic;
+}
+
+
+
+
+
+
+
+/* --- BACK ARROW STYLING --- */
+.back-arrow {
+    position: absolute;
+    top: 40px;
+    right: 50px;
+    font-size: 1.2rem;
+    color: #fff;
+    cursor: pointer;
+    z-index: 300; 
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    opacity: 0.8;
+    transition: all 0.3s ease;
+}
+
+.back-arrow span {
+    font-size: 1.5rem; 
+    transition: transform 0.3s ease;
+}
+
+/* Hover Effect */
+.back-arrow:hover {
+    opacity: 1;
+    color: #FFD700;
+}
+
+.back-arrow:hover span {
+    transform: translateX(-5px); 
+}
+
+
+
+/* --- UTILITY: HIDE ELEMENTS --- */
+.slide-hidden {
+    display: none !important;
+}
+
+/* --- THE NEW SLIDE CONTAINER --- */
+.places-section {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 2000;
+    padding: 40px 8%;
+    display: flex;
+    flex-direction: column;
+    color: white;
+    overflow: hidden;
+}
+
+/* --- HEADER --- */
+.places-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+    padding-bottom: 15px;
+    flex-shrink: 0;
+}
+
+.places-header h2 {
+    font-size: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* --- CLEAN BACK BUTTON STYLE --- */
+.back-btn {
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #fff;
+    background: transparent;
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+    color: #FFD700;
+    transform: translateX(-5px);
+    background: transparent;
+}
+
+.back-btn span {
+    font-size: 1.2rem;
+}
+/* --- CONTENT WRAPPER --- */
+.content-wrapper {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+/* Hide Scrollbar */
+.content-wrapper::-webkit-scrollbar { display: none; }
+.content-wrapper { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* --- DEFAULT GRID VIEW --- */
+.content-wrapper.default-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    padding-bottom: 50px;
+}
+
+/* --- CARDS --- */
+.place-card-small {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+    backdrop-filter: blur(5px);
+}
+.place-card-small:hover { transform: translateY(-5px); background: rgba(255,255,255,0.2); }
+.place-card-small img { width: 140px; height: 100px; border-radius: 10px; object-fit: cover; }
+.card-info h3 { font-size: 1.3rem; margin-bottom: 5px; }
+.card-info .rating { color: #FFD700; }
+
+/* --- SPLIT VIEW --- */
+.content-wrapper.split-view {
+    display: flex;
+    gap: 30px;
+}
+.left-panel {
+    flex: 1.5;
+    background: rgba(255,255,255,0.05);
+    padding: 30px;
+    border-radius: 20px;
+    overflow-y: auto;
+}
+.large-img { width: 100%; height: 300px; object-fit: cover; border-radius: 15px; margin-bottom: 20px; }
+.right-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    overflow-y: auto;
+}
+
+
+
+
+
+/* --- PAGE 3 MAIN CONTAINER --- */
+#page-three {
+    
+    position: absolute;
+    top: 100vh;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    
+    
+    background: url('images/minesviewpark1.jpg');
+    background-size: cover;
+    background-position: center;
+    
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    
+    /* Important for scroll logic */
+    transition: transform 0.8s cubic-bezier(0.645, 0.045, 0.355, 1);
+    will-change: transform;
+}
+
+/* --- 1. TOP GRADIENT --- */
+#page-three::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 1000px;
+    
+
+    background: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 50%, rgba(0,0,0,0.7) 100%);
+    
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* --- 2. BOTTOM GRADIENT --- */
+#page-three::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1000px; 
+    
+    
+    background: linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0.1)80%, rgba(0,0,0,0) 100%);
+
+
+    z-index: 1; 
+    pointer-events: none;
+}
+
+/* --- 3. TEXT CONTENT PROTECTION --- */
+
+#page-three .content-center, 
+#page-three h1, 
+#page-three p {
+    position: relative;
+    z-index: 5; 
+}
+
+
+/* Container for text and grid */
+.delicacies-content {
+    z-index: 100;
+    width: 100%;
+    max-width: 1400px; 
+    padding: 40px;
+    margin: 0 auto;
+}
+
+/* HEADER ALIGNMENT FIX*/
+.delicacies-header {
+    text-align: left;
+    margin-bottom: 30px;
+    padding-left: 10px;
+}
+
+.delicacies-header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.delicacies-header p {
+    font-size: 1rem;
+    color: #ccc;
+    margin-bottom: 10px;
+}
+
+/* The Horizontal Line */
+.delicacies-header hr {
+    border: 0;
+    height: 1px;
+    background: #fff;
+    width: 100%; 
+    margin-top: 10px;
+    
+}
+
+
+/* Grid Layout */
+.delicacies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    justify-content: center;
+}
+
+/* --- Card Style Maintenance --- */
+.delicacy-card {
+    z-index: 100;
+    cursor: pointer ;
+    background: rgba(0, 0, 0, 0.6);
+    background-color: #1a1a1a; 
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 15px;
+
+    overflow: hidden;
+    text-align: left; 
+    transition: transform 0.3s ease;
+
+    /* The Blur Effect*/
+    backdrop-filter: blur(1px);
+    -webkit-backdrop-filter: blur(12px); 
+
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3); 
+}
+
+
+.delicacy-card:hover {
+    background: rgba(0, 0, 0, 0.7);
+    transform: translateY(-5px);
+    border-color: #ffffff;
+}
+
+.delicacy-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.card-info {
+    padding: 20px;
+}
+
+.card-info h2 {
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+}
+
+.card-info p {
+    font-size: 0.9rem;
+    color: #bbb;
+    margin-bottom: 15px;
+    line-height: 1.4;
+}
+
+/* Button inside card */
+.delicacy-card button {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    width: 100%;
+    text-transform: uppercase;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* --- HIDE PAGE 1 ELEMENTS WHEN PAGE 2 IS ACTIVE --- */
+
+body.view-page-two .navbar,
+body.view-page-two #hero-section,
+body.view-page-two .carousel-wrapper,
+body.view-page-two .nav-buttons,
+body.view-page-two .facts-container {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+
+
+.navbar,
+#hero-section,
+.carousel-wrapper,
+.nav-buttons,
+.facts-container,
+.bg-container,
+#page-three {
+    transition: transform 0.8s cubic-bezier(0.645, 0.045, 0.355, 1); /* Smooth 'Ease-in-out' */
+    will-change: transform; /* Performance optimization */
+}
+
+/* 2. The Background Image (The "Paper" backing) */
+/* This ensures the bg image slides up WITH the content */
+.bg-container {
+    transition: transform 0.8s cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+#page-three {
+    width: 100%;
+}
+
+/* =========================================
+WHEN MOVING TO PAGE 3 (Scrolling Up)
+========================================= */
+
+
+
+body.view-page-three .navbar,
+body.view-page-three #hero-section,
+body.view-page-three .carousel-wrapper,
+body.view-page-three .nav-buttons {
+    transform: translateY(-100vh);
+}
+
+
+body.view-page-three .facts-container {
+    transform: translate(-50%, -100vh);
+}
+
+
+body.view-page-three .bg-container {
+    transform: translateY(-100vh);
+}
+
+
+body.view-page-three #page-three {
+    transform: translateY(-100vh);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* --- New Styles for Page Three Arrows --- */
+
+
+.nav-arrow {
+    font-size: 4rem;
+    color: rgba(253, 251, 251, 0.3);
+    padding: 0 30px;
+    user-select: none;
+
+    cursor: not-allowed;
+    transition: color 0.3s ease;
+}
+
+
+.nav-arrow:hover {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+
+.delicacies-content {
+    flex: 1;
+    max-width: 1200px;
+}
+
+
+
+
+/* --- PAGE 4 BASE STYLING --- */
+#page-four {
+    position: absolute;
+    top: 200vh;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: 15;
+    
+    
+    display: block;
+    text-align: left;
+
+    /* Background Setup */
+    background: linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.2) 80%, rgba(0,0,0,0.7) 100%), url('images/botgar.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    
+    
+    transition: transform 0.8s cubic-bezier(0.645, 0.045, 0.355, 1);
+    will-change: transform;
+}
+
+#page-four::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 1000px;
+    
+    
+    background: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 10%, rgba(0,0,0,0.7) 100%);
+    
+    z-index: 100 ;
+    pointer-events: none; 
+}
+
+/* --- 2. BOTTOM GRADIENT  --- */
+#page-four::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1000px; 
+    
+   
+    background: linear-gradient(to top, rgba(0,0,0,3) 0%, rgba(0,0,0,0.1)10%, rgba(0,0,0,0) 100%);
+
+
+    z-index: 1;
+    pointer-events: none;
+}
+
+
+
+
+
+body.view-page-three #page-three {
+    transform: translateY(-100vh);
+}
+
+
+body.view-page-three #page-four {
+    transform: translateY(-100vh);
+}
+
+body.view-page-three #page-five { transform: translateY(-100vh); }
+
+body.view-page-three #page-six   { transform: translateY(-100vh); }
+body.view-page-four #page-six   { transform: translateY(-200vh); }
+
+body.view-page-four #page-three {
+    transform: translateY(-200vh);
+}
+
+
+body.view-page-four #page-four {
+    transform: translateY(-200vh);
+}
+
+body.view-page-four .navbar,
+body.view-page-four #hero-section,
+body.view-page-four .carousel-wrapper,
+body.view-page-four .nav-buttons,
+body.view-page-four .bg-container {
+    transform: translateY(-200vh);
+}
+
+
+body.view-page-four .facts-container {
+    transform: translate(-50%, -200vh);
+}
+
+
+
+
+
+
+
+
+.culture-content {
+    z-index: 100;
+    width: 100%;
+    max-width: 1400px;
+    padding: 40px;
+    margin: 0 auto;
+}
+
+
+.culture-header {
+    text-align: left;
+    margin-bottom: 30px;
+    padding-left: 10px;
+}
+
+.culture-header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.culture-header p {
+    font-size: 1rem;
+    color: #ccc;
+    margin-bottom: 10px;
+}
+
+
+.culture-header hr {
+    border: 0;
+    height: 1px;
+    background: #fff;
+    width: 100%;
+    margin-top: 10px;
+}
+
+
+.culture-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    justify-content: center;
+}
+
+
+
+#page-four .content-center {
+    width: 100%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- Card Style Maintenance--- */
+.culture-card {
+    cursor: pointer;
+    background: rgba(0, 0, 0, 0.6);
+    background-color: #1a1a1a;
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 15px;
+
+    overflow: hidden;
+    text-align: left;
+
+    transition: transform 0.3s ease;
+
+    backdrop-filter: blur(1px);
+    -webkit-backdrop-filter: blur(12px);
+
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+    
+    
+    display: flex;
+    flex-direction: column;
+}
+
+
+.culture-card:hover {
+    background: rgba(0, 0, 0, 0.7);
+    transform: translateY(-5px);
+    border-color: #ffffff; 
+}
+
+.culture-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+
+.culture-card .card-info {
+    padding: 20px;
+}
+
+
+.culture-card .card-info h3 {
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+    color: #ffffff; 
+}
+
+.culture-card .card-info p {
+    font-size: 0.9rem;
+    color: #bbb;
+    margin-bottom: 15px;
+    line-height: 1.4;
+}
+
+/* Button inside card */
+.culture-card button {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    width: 100%;
+    text-transform: uppercase;
+}
+
+
+
+/* ================= PAGE 5 SETUP ================= */
+#page-five {
+    position: absolute;
+    top: 300vh;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: 15;
+
+    
+    
+    background: linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(0,0,0,0.8)), url('images/Camp1.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    
+    display: flex;
+    justify-content: center;
+    
+    align-items: flex-start;
+    padding-top: 70px;
+    
+    color: white;
+    transition: transform 0.8s cubic-bezier(0.645, 0.045, 0.355, 1);
+    will-change: transform;
+}
+
+
+#page-five::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 1000px;
+
+   
+    background: linear-gradient(to bottom, rgba(0,0,0,2) 0%, rgba(0,0,0,0) 10%, rgba(0,0,0,0.7) 100%);
+    
+    z-index: 100 ; 
+    pointer-events: none; 
+}
+
+/* --- 2. BOTTOM GRADIENT  --- */
+#page-five::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1000px; 
+    
+    
+    background: linear-gradient(to top, rgba(0,0,0,3) 0%, rgba(0,0,0,0.1)10%, rgba(0,0,0,0) 100%);
+
+
+    z-index: 1; 
+    pointer-events: none;
+}
+
+
+
+
+
+/* --- REUSE LAYOUT STRUCTURE FROM PAGE 4 --- */
+.tips-content {
+    width: 100%;
+    max-width: 1400px;
+    padding: 40px;
+    margin: 0 auto;
+}
+
+.tips-header {
+    text-align: left;/* CHANGED: Reduced from 40px to 25px (Pulls the grid closer to title) */
+    margin-bottom: 25px;
+    padding-left: 10px;
+}
+.tips-header h1 {
+    font-size: 2.5rem; font-weight: 700; color: white; margin-bottom: 5px; text-transform: uppercase;
+}
+.tips-header p { font-size: 1rem; color: #ccc; margin-bottom: 10px; }
+.tips-header hr { border: 0; height: 1px; background: #fff; width: 100%; margin-top: 10px; }
+
+/* ================= TIP CARDS GRID ================= */
+.tips-grid {
+   display: grid;
+   
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px; /* Space between cards */
+    width: 100%;
+}
+
+/* --- THE ICON CARD DESIGN --- */
+/* --- CARD ADJUSTMENT --- */
+.tip-card {
+    background: rgba(26, 26, 26, 0.6);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    
+    
+    padding: 25px 20px; 
+    
+    text-align: left;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    height: 100%; /* Ensures all cards in the row are same height */
+}
+
+
+.tip-card:hover {
+    transform: translateY(-10px);
+    border-color: #f1c40f;
+    background: rgba(26, 26, 26, 0.85);
+}
+
+.tip-card .icon-box {
+    width: 45px; 
+    height: 45px;
+    margin-bottom: 15px;
+    color: white;
+}
+
+.tip-card h3 {
+    font-size: 1.2rem; 
+    color: white;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.tip-card p {
+    font-size: 0.85rem; 
+    color: #bbb;
+    line-height: 1.5;
+}
+
+
+
+
+
+body.view-page-four #page-four {
+    transform: translateY(-200vh);
+}
+
+
+body.view-page-four #page-five {
+    transform: translateY(-200vh);
+}
+
+
+
+body.view-page-five #page-five {
+    transform: translateY(-300vh);
+}
+
+
+body.view-page-five #page-four {
+    transform: translateY(-300vh);
+}
+body.view-page-five #page-three {
+    transform: translateY(-300vh);
+}
+body.view-page-five .navbar,
+body.view-page-five #hero-section,
+body.view-page-five .carousel-wrapper {
+    transform: translateY(-300vh);
+}
+
+
+body.view-page-five #page-six {
+    transform: translateY(-300vh);
+}
+
+
+
+/* ================= PAGE 6 SETUP ================= */
+#page-six {
+    position: absolute;
+    top: 400vh; 
+    width: 100%;
+    height: 100vh;
+
+    display: flex;
+    justify-content: center;
+
+    align-items: center;
+    padding-top: 70px;
+    
+    background: #000000; /* Background color */
+    z-index: 15;
+
+    background: linear-gradient(to bottom, rgba(0,0,0,0.9) 0%,rgba(0,0,0,0.6)40%, rgba(0,0,0,0)), url('images/baguiobg2\ \(1\).jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+
+    color: white;
+    transition: transform 0.8s cubic-bezier(0.645, 0.045, 0.355, 1);
+    will-change: transform;
+}
+
+
+#page-six::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 1000px; /*  height of the fade */
+    
+    /* Fade from Black (Top) to Transparent */
+    
+    
+    z-index: 100 ; 
+    pointer-events: none; 
+}
+
+
+/* --- BOTTOM GRADIENT --- */
+#page-six::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1000px; 
+    
+    /* Fade from Black (Bottom) to Transparent */
+    background: linear-gradient(to top, rgba(0,0,0,3) 0%, rgba(0,0,0,0.1)10%, rgba(0,0,0,0) 100%);
+
+
+    z-index: 1;
+    pointer-events: none;
+}
+
+
+body.view-page-six #page-six {
+    transform: translateY(-400vh);
+}
+
+/* Move Page 5 UP and OUT*/
+body.view-page-six #page-five {
+    transform: translateY(-400vh);
+}
+
+/* 3. Move other pages UP and OUT */
+body.view-page-six #page-four {
+    transform: translateY(-400vh);
+}
+body.view-page-six #page-three {
+    transform: translateY(-400vh);
+}
+body.view-page-six .navbar,
+body.view-page-six #hero-section,
+body.view-page-six .carousel-wrapper {
+    transform: translateY(-400vh);
+}
+
+
+body.view-page-six .facts-container {
+    transform: translate(-50%, -400vh);
+}
+
+/* ---- REVIEWS SECTION UPDATES ---- */
+
+#reviews {
+    
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 20%, rgba(255, 255, 255, 0) 80%, rgba(255, 255, 255, 0.5)), url('minesviewpark1.jpg');
+    background-size: cover;
+    background-position: center;
+    
+    background-attachment: fixed;
+    padding: 5rem 0;
+    text-align: center;
+}
+
+/*
+PAGE 6: REVIEWS CAROUSEL (3D STYLE)*/
+
+/* Main Layout for Page 6 */
+.reviews-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    
+    
+    padding-top: -10000vh;
+    
+    text-align: center;
+    color: #fff;
+
+    
+    padding-bottom: 80px;
+}
+
+.reviews-header h2 {
+    color: #ffffff !important;
+    opacity: 1;
+    height: 5vh;
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    z-index: 200;
+
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+
+    
+    margin-top: -3rem;
+}
+
+.reviews-header p {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    
+    
+    margin-bottom: 3rem;
+    
+}
+
+/* CAROUSEL WRAPPER */
+.rev-carousel-wrapper {
+    position: relative;
+    width: 100%;
+    height: 44vh;
+    perspective: 1000px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    
+    margin-top: 0;
+    
+    
+    margin-bottom: 2rem;
+}
+
+.rev-carousel-3d {
+    position: relative;
+    width: 320px;
+    height: 420px;
+    transform-style: preserve-3d;
+}
+
+/* INDIVIDUAL REVIEW ITEMS */
+.rev-item {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transition: all 0.5s ease-in-out;
+    opacity: 0;
+    z-index: 0;
+    transform: translate3d(0, 0, -200px);
+}
+
+/* GLASS CARD */
+.rev-card-inner {
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    
+    
+    padding: 1.5rem; 
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+
+
+
+.rev-item.active {
+    opacity: 1;
+    z-index: 10;
+    transform: translate3d(0, 0, 0);
+}
+
+/* PREVIOUS ITEM (Left, Smaller, Dimmed) */
+
+.rev-item.prev {
+    opacity: 0.6;
+    z-index: 5;
+    
+    transform: translate3d(-260px, 0, -100px) scale(0.85);
+}
+
+
+.rev-item.next {
+    opacity: 0.6;
+    z-index: 5;
+    
+    transform: translate3d(260px, 0, -100px) scale(0.85);
+}
+
+/* CONTENT STYLING */
+.rev-profile img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #f3c300;
+    margin-bottom: 1rem;
+}
+
+.rev-card-inner h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.2rem;
+    color: #ffffff;
+}
+
+.stars {
+    color: #f1c40f; 
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+}
+
+.rev-card-inner p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    font-style: italic;
+}
+
+
+.rev-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    font-size: 2rem;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 20;
+    transition: 0.3s;
+    backdrop-filter: blur(5px);
+}
+
+.rev-nav-btn:hover {
+    background: #4ecdc4;
+    border-color: #4ecdc4;
+}
+
+.rev-nav-btn.left { left: 10%; }
+.rev-nav-btn.right { right: 10%; }
+
+
+
+/* FOOTER STYLES */
+
+.main-footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: #000000; 
+    color: #ffffff;
+    padding: 2rem 5% 1rem; 
+    z-index: 50; 
+    font-size: 0.9rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-bottom: 2rem;
+}
+
+/* 1. Brand Section */
+.footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex: 1;
+    min-width: 250px;
+}
+
+.footer-brand img {
+    width: 60px;
+    height: auto;
+}
+
+.footer-brand h3 {
+    font-size: 1.2rem;
+    line-height: 1.2;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+
+/* 2. Links Section */
+.footer-links {
+    flex: 1;
+    min-width: 200px;
+}
+
+.footer-links h4,
+.footer-contact h4 {
+    color: #4ecdc4;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1.5px;
+}
+
+.footer-links ul {
+    list-style: none;
+}
+
+.footer-links ul li {
+    margin-bottom: 0.5rem;
+}
+
+.footer-links ul li a {
+    color: #ccc;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-links ul li a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+/* 3. Contact Section */
+.footer-contact {
+    flex: 1;
+    min-width: 250px;
+}
+
+.footer-contact p {
+    color: #ccc;
+    margin-bottom: 0.5rem;
+    line-height: 1.5;
+}
+
+/* 4. Bottom Copyright */
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 1rem;
+    font-size: 0.8rem;
+    color: #777;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* --- MOBILE RESPONSIVE --- */
+@media (max-width: 768px) {
+    #hero-section, .carousel-wrapper {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+.carousel-wrapper {
+    height: 200px;
+}
+.hero-title {
+    font-size: 50px;
+    text-align: center;
+}
+#hero-section {
+    align-items: center;
+    padding: 50px 0;
+}
+.facts-container {
+    flex-direction: column;
+    position: relative;
+    margin-top: 20px;
+}
+
+.back-arrow {
+        top: 20px;
+        left: 20px;
+        font-size: 1rem;
+    }
+
+
+.main-footer {
+        position: relative; 
+        text-align: center;
+    }
+    
+    .footer-content {
+        gap: 1.5rem;
+        text-align: center;
+        flex-direction: column;
+        align-items: center;
+    }
+    .footer-brand {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    
+    #page-six {
+        padding-bottom: 80px;
+    }
+
+
+.rev-carousel-3d { width: 90%; height: auto; min-height: 450px; }
+.rev-item.prev, .rev-item.next { opacity: 0; pointer-events: none; } /* Hide sides on mobile */
+.rev-nav-btn.left { left: 5px; }
+.rev-nav-btn.right { right: 5px; }
+
+
+
+}
+
+
